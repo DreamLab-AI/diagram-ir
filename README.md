@@ -12,6 +12,8 @@
 
 ---
 
+**Compare diagrams across formats.** Read nodes and edges from a compressed draw.io file or Mermaid text, inspect the resulting tables and compare the relationships in a review. The parser runs locally with explicit size limits and never needs to render the diagram.
+
 ## What is diagram-ir?
 
 diagram-ir parses draw.io XML (including the double-compressed format draw.io
