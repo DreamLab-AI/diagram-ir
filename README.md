@@ -40,16 +40,13 @@ between formats, and the self-check rules.
 
 ## Where diagram-ir sits in the ecosystem
 
-diagram-ir is one component of
-**[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)**, extracted from
-agentbox into its own repository. Inside agentbox it backs the `diagram-design`
-skill, which uses the IR to let an agent understand, critique and redraw a
-diagram without ever evaluating the source format.
+Consider a diagram where an agent sends a proposal to a reviewer. A redraw moves the reviewer to the left and reverses the arrow. Comparing screenshots makes those two changes easy to confuse.
 
-| Sibling | Relationship |
-|:--------|:-------------|
-| [agentbox](https://github.com/DreamLab-AI/agentbox) | Consumes the binaries via a pinned Nix derivation and the `diagram-design` skill |
-| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon |
+1. Extract each revision. Use the Markdown digest to find the participants and the JSON to compare edge endpoints and labels.
+2. Check whether the source and target swapped. A layout change can leave those endpoints intact.
+3. Compare the surviving claim with the implementation. For Rust code, [Sealmap](https://github.com/DreamLab-AI/sealmap) can locate the sender and handler.
+
+[VisionFlow](https://github.com/DreamLab-AI/VisionFlow) keeps diagrams alongside architecture decisions. Keep the editable source with the review. Unsupported syntax requires inspection in the original diagram. The tool was first packaged in Agentbox and runs independently.
 
 ## Architecture
 
@@ -199,7 +196,7 @@ assert!(review.items()[0].judgement().verdict().is_none());
 
 ## Status
 
-Stable for the draw.io and Mermaid subset agentbox uses. Mermaid coverage is
+Stable for the draw.io and Mermaid subset used in the original Agentbox integration. Mermaid coverage is
 four diagram kinds (flowchart, sequence, state, ER); the remaining kinds
 (class, Gantt, pie, mindmap, etc.) are not yet parsed. draw.io coverage is the
 full `mxGraphModel` format including compressed pages.
