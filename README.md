@@ -8,6 +8,8 @@
 [![crates.io](https://img.shields.io/crates/v/diagram-ir?style=flat-square)](https://crates.io/crates/diagram-ir)
 [![CI](https://img.shields.io/github/actions/workflow/status/DreamLab-AI/diagram-ir/ci.yml?style=flat-square)](https://github.com/DreamLab-AI/diagram-ir/actions)
 
+[What it is](#what-is-diagram-ir) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-diagram-ir-sits-in-the-ecosystem) · [Status](#status)
+
 </div>
 
 ---
@@ -40,13 +42,14 @@ between formats, and the self-check rules.
 
 ## Where diagram-ir sits in the ecosystem
 
-Consider a diagram where an agent sends a proposal to a reviewer. A redraw moves the reviewer to the left and reverses the arrow. Comparing screenshots makes those two changes easy to confuse.
+`diagram-ir` (`v0.1.1`) is the format-independent diagram inspection layer of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for standalone crates.io publication.
 
-1. Extract each revision. Use the Markdown digest to find the participants and the JSON to compare edge endpoints and labels.
-2. Check whether the source and target swapped. A layout change can leave those endpoints intact.
-3. Compare the surviving claim with the implementation. For Rust code, [Sealmap](https://github.com/DreamLab-AI/sealmap) can locate the sender and handler.
-
-[VisionFlow](https://github.com/DreamLab-AI/VisionFlow) keeps diagrams alongside architecture decisions. Keep the editable source with the review. Unsupported syntax requires inspection in the original diagram. The tool was first packaged in Agentbox and runs independently.
+| Sibling | Relationship |
+|:--------|:-------------|
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon and master diagrams-as-code corpus (`docs/diagrams/diagram-ir/`) |
+| [Stratum](https://github.com/DreamLab-AI/stratum) (`0.1.0-alpha.31`) | Packages diagram-design and diagram-review workflows in its optional skill modules and workspace commands |
+| [Sealmap](https://github.com/DreamLab-AI/sealmap) (`0.4.0`) & [VisionCraft](https://github.com/DreamLab-AI/visioncraft) (`0.3.0`) | Pairs structural diagram extraction with Rust call-graph verification and diagram-diagnosis expectations |
+| [Vellum](https://github.com/DreamLab-AI/vellum-markdown-editor) (`0.6.0`) | Renders Mermaid blocks locally in VS Code via Pele alongside `diagram-ir` structural audits |
 
 ## Architecture
 
@@ -153,29 +156,10 @@ diagram-self-check output.html
 - Self-check: the accessible-diagram contract rules
 - Lexer and grammar coverage for each Mermaid kind
 
-## Jev option (opt-in semantic support review)
+<details>
+<summary><strong>Jev option (opt-in semantic support review, off by default)</strong></summary>
 
-`diagram_ir::semantic_review` lets a consumer ask whether the source evidence actually
-supports an extracted claim: an edge's direction, an edge's label, or a node's grouping.
-It complements the syntactic self-check; it does not replace or certify it. Status:
-*proposed research candidate; no measured uplift*; the wiring and fallback tests do not
-show uplift.
-
-- **What leaves:** nothing, from this crate. It has no network code and adds no dependency.
-  A host that implements `SupportJudge` (or passes a transport closure to `JsonJudge`) sends,
-  per claim, the diagram's node labels (at most 40, 120 chars each), the claim, and the
-  caller-chosen evidence excerpt (at most 2,000 chars) to whatever endpoint the host picks.
-  Hosts handling private material should use a local endpoint.
-- **Flag:** there is no flag in the library; the default judge `NotJudged` **is** the off
-  state. It builds no request and every claim comes back `NotJudged(FlagOff)`. Off by default.
-- **Wire:** independent `noul` questions (`direction`, `label`, `grouping`) plus one `score`
-  question (`support`, an ordered four-level rubric). Question set `diagram-ir.di-01-s1-01.v1`.
-- **Fallback:** a missing endpoint, timeout, transport error, non-2xx, malformed body, missing
-  answer ID or out-of-range value, or a verdict below `ReviewPolicy::min_confidence` all give
-  `NotJudged(<reason>)` (`no-endpoint`, `timeout`, `transport`, `http-<code>`, `malformed`,
-  `low-confidence`), which is equivalent to the default review. Extraction output is never
-  modified. With `ReviewPolicy::default()` nothing is flagged: a threshold must be fitted on
-  labelled data (seeded reversed-edge and mislabelling cases) first.
+`diagram_ir::semantic_review` lets a host check whether caller-supplied source evidence supports an extracted edge direction, label or grouping (`Noul` + `Score`, question set `diagram-ir.di-01-s1-01.v1`). This crate links no HTTP client; `NotJudged` is the off-by-default fallback, and `ReviewPolicy::default()` records verdicts without modifying extraction output.
 
 ```rust
 use diagram_ir::semantic_review::{review_claims, Claim, Evidence, NotJudged, Scope};
@@ -186,6 +170,8 @@ let evidence = Evidence::new("README.md#flow", "The gateway enqueues each reques
 let review = review_claims(&NotJudged, &scope, vec![(claim, evidence)]);
 assert!(review.items()[0].judgement().verdict().is_none());
 ```
+
+</details>
 
 ## What it does not do
 
