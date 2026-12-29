@@ -40,8 +40,8 @@ input. No network, no subprocesses, no DTD or entity expansion, and hard caps on
 input size, decompressed size, node count and edge count.
 
 Pure Rust with seven dependencies (clap, serde, serde_json, regex,
-quick-xml, flate2, base64), no C code and no build script. 100 tests cover the
-draw.io decoder, all four Mermaid diagram kinds, golden parity with
+quick-xml, flate2, base64), no C code and no build script. The test suite
+covers the draw.io decoder, all four Mermaid diagram kinds, golden parity with
 the original Python scripts, and the self-check rules.
 
 ## Where diagram-ir sits in the ecosystem
@@ -151,7 +151,7 @@ diagram-self-check output.html
 
 ## Measured
 
-100 tests across seven test files:
+The test suite in `tests/`, run with `cargo test`, covers:
 
 - draw.io decoding: compressed, double-compressed, multi-page, style extraction
 - Mermaid parsing: flowchart, sequenceDiagram, stateDiagram-v2, erDiagram
@@ -159,6 +159,7 @@ diagram-self-check output.html
   scripts produce for the same fixtures
 - Self-check: the accessible-diagram contract rules
 - Lexer and grammar coverage for each Mermaid kind
+- The optional semantic review: its fallbacks and request format, with no network
 
 <details>
 <summary><strong>Jev option (opt-in semantic support review, off by default)</strong></summary>

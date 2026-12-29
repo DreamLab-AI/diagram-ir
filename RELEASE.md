@@ -57,8 +57,8 @@ triggers the workflow automatically. It can also be re-run manually via
    `LICENSE-APACHE`, the third-party licences (`LICENSE-diagram-design`,
    `LICENSE-CPython`, `LICENSE-mermaid`), `NOTICE` and `README.md` into a tar.gz
    archive, with a `.sha256` companion:
-   - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz`
-   - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256`
+   - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz`
+   - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz.sha256`
    - (and three more targets)
 
 3. **Smoke-test** every binary with `--help` before uploading.
