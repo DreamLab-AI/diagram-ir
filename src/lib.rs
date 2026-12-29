@@ -5,6 +5,16 @@
 //! in this crate evaluates, renders, fetches or executes its input — no network,
 //! no subprocesses, no DTD or entity expansion, and hard caps on input size,
 //! decompressed size, node count and edge count.
+//!
+//! # Third-party material
+//!
+//! The extractors and the self-check are a Rust port of three Python scripts from
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn
+//! Lavery (MIT, Copyright (c) 2025 Cathryn Lavery), and the bundled motion template
+//! is an unmodified copy of that project's file. The HTML entity code and table
+//! derive from CPython (PSF License Version 2). Those parts stay under their own
+//! licences; the MIT OR Apache-2.0 choice covers only what this project added. The
+//! `NOTICE` file in the package lists every file concerned.
 
 pub mod drawio;
 pub mod entities;

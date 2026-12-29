@@ -9,6 +9,11 @@
 //! repository itself.
 //!
 //! Exit codes: 0 every file passed, 1 at least one file failed.
+//!
+//! Ported from `self_check.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use clap::Parser;
 

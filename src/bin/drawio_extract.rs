@@ -11,6 +11,11 @@
 //! `--json` emits the full IR instead (every node, every edge, every style).
 //!
 //! Exit codes: 0 ok, 2 unreadable / unsupported input.
+//!
+//! Ported from `drawio_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use clap::Parser;
 

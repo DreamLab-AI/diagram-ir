@@ -3,6 +3,11 @@
 //!
 //! Label cleaning lives next door in [`crate::mermaid::label`] and is
 //! re-exported here so callers keep one import.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use regex::Regex;
 use std::sync::OnceLock;

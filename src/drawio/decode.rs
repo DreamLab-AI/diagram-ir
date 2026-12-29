@@ -4,6 +4,11 @@
 //! base64 + raw-deflate + URL-encoded `<diagram>` payload, a PNG carrying an
 //! `mxfile` text chunk, and an SVG carrying an escaped `content` attribute —
 //! under hard size caps at every step. Nothing here fetches or executes.
+//!
+//! Ported from `drawio_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use base64::alphabet;
 use base64::engine::general_purpose::GeneralPurposeConfig;

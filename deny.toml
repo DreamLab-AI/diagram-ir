@@ -1,6 +1,7 @@
 # cargo-deny policy. Checked in CI (see .github/workflows/ci.yml) and locally
 # with `cargo deny check`. Licences are an allow-list of permissive terms only:
-# this crate is MIT OR Apache-2.0 and must stay publishable under those terms.
+# this crate's own work is MIT OR Apache-2.0, and the third-party parts listed in
+# NOTICE are MIT and PSF-2.0.
 
 [graph]
 all-features = true
@@ -20,6 +21,7 @@ allow = [
     "Zlib",
     "Unlicense",
     "Unicode-3.0",
+    "PSF-2.0",
 ]
 
 [bans]

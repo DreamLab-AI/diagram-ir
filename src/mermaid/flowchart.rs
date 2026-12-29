@@ -1,4 +1,9 @@
 //! `flowchart` / `graph` parsing.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use regex::Regex;
 use std::sync::OnceLock;

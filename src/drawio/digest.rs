@@ -3,6 +3,11 @@
 //! The two escaping helpers here are deliberately different from the Mermaid
 //! ones: draw.io folds newlines through `str.splitlines()` — `" · "` inline and
 //! `" ⏎ "` in tables — where Mermaid does a plain `"\n"` replace.
+//!
+//! Ported from `drawio_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use serde_json::{json, Map, Value};
 

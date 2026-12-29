@@ -11,6 +11,11 @@
 //! fenced `mermaid` blocks.
 //!
 //! Exit codes: 0 success, 2 unreadable, unsupported, malformed, or over limits.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use std::io::Read;
 

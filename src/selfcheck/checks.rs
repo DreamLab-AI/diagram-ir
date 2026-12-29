@@ -3,6 +3,11 @@
 //!
 //! Reference and URL vetting lives in [`crate::selfcheck::refs`] and is
 //! re-exported here.
+//!
+//! Ported from `self_check.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use std::collections::{BTreeSet, HashMap};
 

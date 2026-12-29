@@ -5,6 +5,10 @@
 //! longest-prefix fallback (`&notit;` becomes `¬it;`), the windows-1252
 //! remapping of numeric references in `0x80..=0x9F`, and the codepoints HTML5
 //! declares invalid and drops outright.
+//!
+//! Follows CPython's `Lib/html/__init__.py`,
+//! Copyright (c) 2001-2024 Python Software Foundation, PSF License Version 2: see
+//! `LICENSE-CPython` and `NOTICE`.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -30,7 +34,7 @@ pub fn escape_no_quote(text: &str) -> String {
     out
 }
 
-/// CPython's `html.entities._invalid_charrefs`.
+/// CPython's `html._invalid_charrefs`.
 fn invalid_charref(number: u32) -> Option<&'static str> {
     Some(match number {
         0x00 => "\u{fffd}",
@@ -71,7 +75,7 @@ fn invalid_charref(number: u32) -> Option<&'static str> {
     })
 }
 
-/// CPython's `html.entities._invalid_codepoints` — these unescape to nothing.
+/// CPython's `html._invalid_codepoints` — these unescape to nothing.
 fn invalid_codepoint(number: u32) -> bool {
     matches!(number, 0x1..=0x8 | 0xb | 0xe..=0x1f | 0x7f..=0x9f | 0xfdd0..=0xfdef)
         || (number & 0xfffe) == 0xfffe && number <= 0x10ffff

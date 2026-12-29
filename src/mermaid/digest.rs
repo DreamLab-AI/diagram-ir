@@ -3,6 +3,11 @@
 //! `_escape_table` here is a plain `"\n"` replace, not the `str.splitlines()`
 //! fold the draw.io digest uses, and everything else escapes through
 //! `_escape_markdown` directly. The two are not interchangeable.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use serde_json::{json, Map, Value};
 

@@ -54,10 +54,11 @@ triggers the workflow automatically. It can also be re-run manually via
    Linux builds link against musl for fully static binaries.
 
 2. **Package** each target's binaries (stripped), `LICENSE-MIT`,
-   `LICENSE-APACHE` and `README.md` into a tar.gz archive, with a `.sha256`
-   companion:
-   - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz`
-   - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256`
+   `LICENSE-APACHE`, the third-party licences (`LICENSE-diagram-design`,
+   `LICENSE-CPython`, `LICENSE-mermaid`), `NOTICE` and `README.md` into a tar.gz
+   archive, with a `.sha256` companion:
+   - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz`
+   - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz.sha256`
    - (and three more targets)
 
 3. **Smoke-test** every binary with `--help` before uploading.
@@ -72,6 +73,8 @@ triggers the workflow automatically. It can also be re-run manually via
 Each archive contains 3 binaries:
 
 `drawio-extract`, `mermaid-extract`, `diagram-self-check`
+
+and the licence files and `NOTICE` listed above, which must accompany them.
 
 ### CI workflow
 
@@ -90,33 +93,6 @@ actions; the `gh` CLI on the runner creates the release.
 
 ---
 
-## 4. Nix pin bump in agentbox
-
-After a release, bump `lib/diagram-ir.nix` in agentbox so the container
-builds the published tag rather than an in-tree copy.
-
-The pin follows the `lib/solid-pod-rs.nix` precedent: `fetchFromGitHub` on the
-release tag's commit, and the crate's own checked-in `Cargo.lock` (no vendored
-copy). The SRI hash is computed with `nix flake prefetch`; from a machine without
-nix, the same command runs in the official container:
-
-```sh
-docker run --rm nixos/nix nix flake prefetch --json github:DreamLab-AI/diagram-ir/<rev>
-# → {"hash":"sha256-…", …}
-```
-
-```nix
-src = pkgs.fetchFromGitHub {
-  owner = "DreamLab-AI";
-  repo  = "diagram-ir";
-  rev   = "<commit of the v0.1.0 tag>";
-  hash  = "<sha256-… from the prefetch>";
-};
-cargoLock.lockFile = "${src}/Cargo.lock";
-```
-
----
-
 ## Checklist summary
 
 1. All tests pass, clippy clean, docs build without warnings, `cargo deny` clean
@@ -125,4 +101,3 @@ cargoLock.lockFile = "${src}/Cargo.lock";
 4. Tag the release commit and push the tag
 5. GitHub Actions builds four platform archives and attaches them to a Release
 6. Verify the GitHub Release page has all eight artefacts (four `.tar.gz` + four `.sha256`)
-7. Bump the Nix pin in agentbox: `rev` and `hash`

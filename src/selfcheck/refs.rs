@@ -3,6 +3,11 @@
 //! Everything is inert text here. No URL is resolved, fetched or opened; the
 //! rules only decide whether a reference is local, an inline image, or the one
 //! approved remote stylesheet.
+//!
+//! Ported from `self_check.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 struct Url {
     scheme: String,

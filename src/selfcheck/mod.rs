@@ -1,6 +1,13 @@
 //! The packaged self-check: the accessible-SVG contract, the single-file safety
 //! rules, and the structural motion contract. A distilled subset of the
 //! repository gates, which remain the authority for repository contributions.
+//!
+//! Ported from `self_check.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
+//! `assets/template-motion.html` is an unmodified copy of that
+//! project's file; the template lookup below is this crate's own.
 
 pub mod checks;
 pub mod html;

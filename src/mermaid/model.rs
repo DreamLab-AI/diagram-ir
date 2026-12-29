@@ -1,5 +1,10 @@
 //! The Mermaid IR. Field order is the dataclass declaration order, because
 //! `asdict()` is what `--json` serialises.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use serde::Serialize;
 use std::collections::HashMap;

@@ -2,6 +2,11 @@
 //! side. Nothing here evaluates, renders, fetches or executes Mermaid,
 //! JavaScript, URLs, directives or label content — click targets and styling
 //! are counted and discarded, and retained labels are inert text.
+//!
+//! Ported from `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 pub mod analyse;
 pub mod digest;

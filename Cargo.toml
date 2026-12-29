@@ -2,12 +2,14 @@
 
 [package]
 name = "diagram-ir"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 rust-version = "1.85"
-license = "MIT OR Apache-2.0"
+# Own work: MIT OR Apache-2.0. Ported and copied parts: MIT (diagram-design,
+# Mermaid) and PSF-2.0 (CPython). See NOTICE.
+license = "(MIT OR Apache-2.0) AND MIT AND PSF-2.0"
 repository = "https://github.com/DreamLab-AI/diagram-ir"
-description = "Deterministic draw.io and Mermaid to normalised diagram IR extractors for agentbox's diagram-design skill. Parses bounded text and bytes; never evaluates, renders, fetches or executes input."
+description = "Deterministic draw.io and Mermaid to normalised diagram IR extractors, ported from the Python scripts of cathrynlavery/diagram-design. Parses bounded text and bytes; never evaluates, renders, fetches or executes input."
 
 [[bin]]
 name = "drawio-extract"
