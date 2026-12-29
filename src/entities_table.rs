@@ -1,6 +1,10 @@
 //! Generated from CPython's `html.entities.html5` table — the exact name set
 //! that `html.unescape` resolves, including the legacy semicolon-less aliases.
 //! Data only: regenerate from CPython rather than hand-editing.
+//!
+//! The source is `html5` in CPython's `Lib/html/entities.py`,
+//! Copyright (c) 2001-2024 Python Software Foundation, PSF License Version 2: see
+//! `LICENSE-CPython` and `NOTICE`.
 
 /// `(name, replacement)` pairs. `name` keeps its trailing `;` when the HTML5
 /// table requires one; the semicolon-less spellings are separate entries.

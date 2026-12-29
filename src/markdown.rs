@@ -4,6 +4,11 @@
 //! through `str.splitlines()` (inline `" · "`, table `" ⏎ "`), the Mermaid
 //! digest does a plain `"\n"` replace for tables and escapes elsewhere with no
 //! folding at all. Those variants live beside their own digest, deliberately.
+//!
+//! Ported from `drawio_extract.py` and `mermaid_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use crate::entities::escape_no_quote;
 

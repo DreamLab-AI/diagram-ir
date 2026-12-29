@@ -1,5 +1,9 @@
 //! Golden parity: every output here was produced by the Python the crate
 //! replaced, byte for byte, and is asserted unchanged.
+//!
+//! That Python is the three scripts of
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn
+//! Lavery (MIT): see `LICENSE-diagram-design` and `NOTICE`.
 
 mod common;
 

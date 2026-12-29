@@ -4,6 +4,13 @@
 //! self-closing form, which fires a start *and* an end), end tags, character
 //! data with `convert_charrefs=True`, and the CDATA content mode `<script>` and
 //! `<style>` switch on. Nothing is executed, fetched or rendered.
+//!
+//! Ported from `self_check.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
+//! That covers [`DiagramParser`] and its handlers;
+//! the scanner that drives them is this crate's own.
 
 use std::collections::{HashMap, HashSet};
 

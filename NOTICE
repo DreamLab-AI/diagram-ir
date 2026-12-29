@@ -1,0 +1,107 @@
+diagram-ir: third-party notices
+===============================
+
+The project's own work is offered under MIT OR Apache-2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE). Parts of this crate are ported or copied from the
+projects below. Those parts stay under the licence of the project they came
+from, and that licence text and copyright notice must travel with them: the
+MIT OR Apache-2.0 choice does not extend to them.
+
+
+1. diagram-design
+-----------------
+
+Project:    diagram-design
+Author:     Cathryn Lavery, with contributions recorded in that project's history
+Address:    https://github.com/cathrynlavery/diagram-design
+Licence:    MIT, "Copyright (c) 2025 Cathryn Lavery"; full text, byte for byte,
+            in LICENSE-diagram-design
+Compared at commit 5f1b6ddc66036554dd68701798bd12aa5e3ef3f9 (18 August 2026)
+
+The first commit of this repository, 8b3bac79c07fa630375812588bd826f3ad111b62
+(3 September 2026), describes the crate as a Rust port of three Python scripts
+of 889, 1325 and 389 lines. At the commit above, the scripts of the same names
+in skills/diagram-design/scripts/ have those line counts, and run on this
+repository's fixtures they reproduce every file in tests/golden/ byte for byte.
+
+Ported from Python to Rust:
+
+  drawio_extract.py    src/bin/drawio_extract.rs, src/drawio/*.rs
+  mermaid_extract.py   src/bin/mermaid_extract.rs, src/mermaid/*.rs
+  self_check.py        src/bin/self_check.rs, src/selfcheck/*.rs
+  both extractors      src/markdown.rs, and the fatal-error type and message
+                       prefixes in src/lib.rs
+
+The ports keep the scripts' overall structure, command-line options and output
+formats, and many of their function names, regular expressions and messages.
+
+Copied without change:
+
+  assets/template-motion.html, from
+  skills/diagram-design/assets/template-motion.html. It is also compiled into
+  the library and the diagram-self-check binary.
+  tests/fixtures/selfcheck/motion-step-ok.html, the same file.
+
+Adapted:
+
+  tests/fixtures/selfcheck/motion-*.html, the other 25 files: the same template,
+  each edited to break or vary one rule.
+  tests/fixtures/sample-architecture.drawio and
+  tests/fixtures/sample-flowchart.mmd: reworked from the files of the same names
+  in that project's scripts/fixtures/.
+
+Generated:
+
+  tests/golden/*: output of the three Python scripts on this repository's
+  fixtures.
+
+Added by this project: the Rust implementation of the behaviour the scripts took
+from the Python standard library (src/pyfmt.rs, src/xmldom.rs, and the HTML
+scanner in src/selfcheck/html.rs); the per-file limits on draw.io pages, cells
+and inflated bytes; the lookup order for the motion template and its compiled-in
+copy; src/semantic_review.rs; the Rust tests and the remaining fixtures.
+
+
+2. CPython
+----------
+
+Project:    CPython, the reference implementation of Python
+Author:     Python Software Foundation and contributors
+Address:    https://github.com/python/cpython
+Licence:    Python Software Foundation License Version 2 (SPDX: PSF-2.0),
+            "Copyright (c) 2001-2024 Python Software Foundation; All Rights
+            Reserved"; the complete LICENSE file of CPython 3.13.0, byte for
+            byte, in LICENSE-CPython
+
+  src/entities_table.rs   generated from the html5 dictionary in
+                          Lib/html/entities.py; its 2231 entries equal those of
+                          CPython 3.13.0
+  src/entities.rs         follows Lib/html/__init__.py: escape, unescape and the
+                          _invalid_charrefs and _invalid_codepoints tables
+
+Summary of changes: rewritten in Rust; the dictionary became a static array of
+pairs; the invalid code points became ranges; the regular expression became a
+hand-written scanner.
+
+
+3. Mermaid
+----------
+
+Project:    Mermaid
+Author:     Knut Sveidqvist and contributors
+Address:    https://github.com/mermaid-js/mermaid
+Licence:    MIT, "Copyright (c) 2014 - 2026 Knut Sveidqvist"; full text, byte
+            for byte, in LICENSE-mermaid
+Compared at commit 8816152368322bfe6c617ceeafe4269b9c83e7ee (28 December 2026)
+
+Test material only; nothing from Mermaid is in the library or the binaries.
+
+  tests/fixtures/sample-sequence.mmd   contains the "is sick / is well / Extra
+                                       response" example of
+                                       packages/docs/syntax/sequenceDiagram.md
+  tests/fixtures/sample-er.mmd         adapted from the CUSTOMER / ORDER examples
+                                       of
+                                       packages/docs/syntax/entityRelationshipDiagram.md
+
+Both are extended here, and their text recurs in tests/golden/sample-sequence.*
+and tests/golden/sample-er.*.

@@ -1,4 +1,9 @@
 //! Structural analysis of a draw.io page — signals, never decisions.
+//!
+//! Ported from `drawio_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};

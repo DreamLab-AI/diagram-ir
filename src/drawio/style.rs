@@ -1,4 +1,9 @@
 //! draw.io style-string parsing, label cleaning and shape classification.
+//!
+//! Ported from `drawio_extract.py` in
+//! [diagram-design](https://github.com/cathrynlavery/diagram-design),
+//! Copyright (c) 2025 Cathryn Lavery, MIT licence: see `LICENSE-diagram-design`
+//! and `NOTICE`.
 
 use regex::Regex;
 use std::sync::OnceLock;

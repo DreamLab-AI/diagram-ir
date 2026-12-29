@@ -54,8 +54,9 @@ triggers the workflow automatically. It can also be re-run manually via
    Linux builds link against musl for fully static binaries.
 
 2. **Package** each target's binaries (stripped), `LICENSE-MIT`,
-   `LICENSE-APACHE` and `README.md` into a tar.gz archive, with a `.sha256`
-   companion:
+   `LICENSE-APACHE`, the third-party licences (`LICENSE-diagram-design`,
+   `LICENSE-CPython`, `LICENSE-mermaid`), `NOTICE` and `README.md` into a tar.gz
+   archive, with a `.sha256` companion:
    - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz`
    - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256`
    - (and three more targets)
@@ -72,6 +73,8 @@ triggers the workflow automatically. It can also be re-run manually via
 Each archive contains 3 binaries:
 
 `drawio-extract`, `mermaid-extract`, `diagram-self-check`
+
+and the licence files and `NOTICE` listed above, which must accompany them.
 
 ### CI workflow
 

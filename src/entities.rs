@@ -5,6 +5,10 @@
 //! longest-prefix fallback (`&notit;` becomes `¬it;`), the windows-1252
 //! remapping of numeric references in `0x80..=0x9F`, and the codepoints HTML5
 //! declares invalid and drops outright.
+//!
+//! Follows CPython's `Lib/html/__init__.py`,
+//! Copyright (c) 2001-2024 Python Software Foundation, PSF License Version 2: see
+//! `LICENSE-CPython` and `NOTICE`.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

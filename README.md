@@ -4,11 +4,11 @@
 
 ### Deterministic draw.io and Mermaid extraction to a normalised IR
 
-[![Licence](https://img.shields.io/badge/Licence-MIT%20OR%20Apache--2.0-blue?style=flat-square)](LICENSE-MIT)
+[![Licence](https://img.shields.io/badge/Licence-(MIT%20OR%20Apache--2.0)%20AND%20MIT%20AND%20PSF--2.0-blue?style=flat-square)](#licence)
 [![crates.io](https://img.shields.io/crates/v/diagram-ir?style=flat-square)](https://crates.io/crates/diagram-ir)
 [![CI](https://img.shields.io/github/actions/workflow/status/DreamLab-AI/diagram-ir/ci.yml?style=flat-square)](https://github.com/DreamLab-AI/diagram-ir/actions)
 
-[What it is](#what-is-diagram-ir) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-diagram-ir-sits-in-the-ecosystem) · [Status](#status)
+[What it is](#what-is-diagram-ir) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-diagram-ir-sits-in-the-ecosystem) · [Status](#status) · [Third-party material](#third-party-material)
 
 </div>
 
@@ -30,6 +30,10 @@ that a bare regex pass loses structure. diagram-ir handles the decoding,
 flattening, and structural analysis, then hands the agent a table it can reason
 over without touching XML or guessing at compression.
 
+The extractors and the self-check are a Rust port of Python scripts from
+[diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn
+Lavery; see [Third-party material](#third-party-material).
+
 A trust boundary is the defining constraint. Every entry point parses bounded
 text or bytes. Nothing in this crate evaluates, renders, fetches or executes its
 input. No network, no subprocesses, no DTD or entity expansion, and hard caps on
@@ -37,12 +41,12 @@ input size, decompressed size, node count and edge count.
 
 Pure Rust with seven dependencies (clap, serde, serde_json, regex,
 quick-xml, flate2, base64), no C code and no build script. 100 tests cover the
-draw.io decoder, all four Mermaid diagram kinds, the golden-parity contract
-between formats, and the self-check rules.
+draw.io decoder, all four Mermaid diagram kinds, golden parity with
+the original Python scripts, and the self-check rules.
 
 ## Where diagram-ir sits in the ecosystem
 
-`diagram-ir` (`v0.1.1`) is the format-independent diagram inspection layer of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for standalone crates.io publication.
+`diagram-ir` (`v0.1.2`) is the format-independent diagram inspection layer of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for standalone crates.io publication.
 
 | Sibling | Relationship |
 |:--------|:-------------|
@@ -151,8 +155,8 @@ diagram-self-check output.html
 
 - draw.io decoding: compressed, double-compressed, multi-page, style extraction
 - Mermaid parsing: flowchart, sequenceDiagram, stateDiagram-v2, erDiagram
-- Golden parity: the same logical diagram in both formats produces structurally
-  equivalent IR
+- Golden parity: the output matches, byte for byte, what the original Python
+  scripts produce for the same fixtures
 - Self-check: the accessible-diagram contract rules
 - Lexer and grammar coverage for each Mermaid kind
 
@@ -193,6 +197,23 @@ See [RELEASE.md](RELEASE.md).
 
 ## Licence
 
-**MIT OR Apache-2.0**, at your option.
-
+The project's own work is **MIT OR Apache-2.0**, at your option:
+[LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE).
 Copyright (c) 2026 DreamLab AI Consulting Ltd and contributors.
+
+The parts ported or copied from other projects stay under those projects'
+licences, so the package as a whole is
+`(MIT OR Apache-2.0) AND MIT AND PSF-2.0`: the choice in brackets covers the
+project's own work, and the other two terms apply whichever you choose. If you
+redistribute the crate or its binaries, keep the third-party licence files.
+
+## Third-party material
+
+| Project | Licence | What derives from it |
+|:--------|:--------|:---------------------|
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery | MIT, [LICENSE-diagram-design](LICENSE-diagram-design) | `src/drawio`, `src/mermaid`, `src/selfcheck`, `src/markdown.rs` and the three binaries are ported from its Python scripts; `assets/template-motion.html` is an unmodified copy; the motion fixtures and two sample fixtures are adapted; the golden files are its scripts' output |
+| [CPython](https://github.com/python/cpython) by the Python Software Foundation and contributors | PSF-2.0, [LICENSE-CPython](LICENSE-CPython) | `src/entities.rs` and `src/entities_table.rs` |
+| [Mermaid](https://github.com/mermaid-js/mermaid) by Knut Sveidqvist and contributors | MIT, [LICENSE-mermaid](LICENSE-mermaid) | Examples in two test fixtures |
+
+[NOTICE](NOTICE) gives the commits compared, the files concerned and what this
+project added.
