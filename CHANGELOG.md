@@ -10,3 +10,5 @@ releases did not say so. The HTML entity code derives from CPython (PSF-2.0),
 and some test examples come from Mermaid (MIT). The licence texts and a
 `NOTICE` are now included, and the licence expression is updated. Locked serde
 and serde_json versions are refreshed. The API and behaviour are unchanged.
+Release archives now also carry the licences of the linked crates, the Rust
+standard library and musl.

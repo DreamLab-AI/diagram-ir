@@ -1,0 +1,11 @@
+# cargo-about configuration for the release archives; see release/notices.sh.
+# Licences in order of preference. A crate that none of these satisfies stops the
+# release. MIT comes first because its file usually carries the crate's copyright
+# line.
+accepted = ["MIT", "Zlib", "Unicode-3.0"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# This crate's own files are in the archive already.
+[diagram-ir]
+accepted = ["PSF-2.0"]
