@@ -102,6 +102,10 @@ Test material only; nothing from Mermaid is in the library or the binaries.
   tests/fixtures/sample-er.mmd         adapted from the CUSTOMER / ORDER examples
                                        of
                                        packages/docs/syntax/entityRelationshipDiagram.md
+  tests/fixtures/sample-state.mmd      its fork_state and join_state lines
+                                       follow packages/docs/syntax/stateDiagram.md
+  tests/mermaid_grammars.rs            one CUSTOMER / ORDER line from the same
+                                       entity-relationship page
 
-Both are extended here, and their text recurs in tests/golden/sample-sequence.*
-and tests/golden/sample-er.*.
+The fixtures are extended here, and their text recurs in the matching
+tests/golden/ files.

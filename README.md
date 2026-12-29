@@ -46,7 +46,7 @@ the original Python scripts, and the self-check rules.
 
 ## Where diagram-ir sits in the ecosystem
 
-`diagram-ir` (`v0.1.2`) is the format-independent diagram inspection layer of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for standalone crates.io publication.
+`diagram-ir` (`v0.1.2`) is the format-independent diagram inspection layer of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate.
 
 | Sibling | Relationship |
 |:--------|:-------------|
@@ -64,9 +64,9 @@ the original Python scripts, and the self-check rules.
 | `drawio` | Decode (deflate, URL-decode, base64), flatten `mxGraphModel` to absolute-positioned nodes and edges, extract style properties |
 | `mermaid` | Parse bounded Mermaid text: flowchart, sequenceDiagram, stateDiagram-v2, erDiagram. Lexer, per-kind parser, label extraction, shape mapping |
 | `selfcheck` | The accessible-diagram contract: SVG structure rules, single-file safety, motion-controller parity. Packaged as a library and as the `diagram-self-check` binary |
-| `markdown` | Locate fenced Mermaid blocks inside a Markdown file |
-| `pyfmt` | Python format-string interpolation for template variables |
-| `xmldom` | Minimal DOM over quick-xml events, with attribute and depth limits |
+| `markdown` | Markdown escaping shared by both digests |
+| `pyfmt` | Python-compatible repr, splitlines, strip and path formatting |
+| `xmldom` | Minimal element tree over quick-xml events; rejects DTDs |
 | `semantic_review` | Optional Jev option: builds System One question sets from IR claims plus caller-supplied evidence, behind a `SupportJudge` trait with a deterministic "not judged" default. No I/O |
 | `entities` | HTML entity resolution without pulling in a full HTML parser |
 
@@ -214,7 +214,7 @@ redistribute the crate or its binaries, keep the third-party licence files.
 |:--------|:--------|:---------------------|
 | [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery | MIT, [LICENSE-diagram-design](LICENSE-diagram-design) | `src/drawio`, `src/mermaid`, `src/selfcheck`, `src/markdown.rs` and the three binaries are ported from its Python scripts; `assets/template-motion.html` is an unmodified copy; the motion fixtures and two sample fixtures are adapted; the golden files are its scripts' output |
 | [CPython](https://github.com/python/cpython) by the Python Software Foundation and contributors | PSF-2.0, [LICENSE-CPython](LICENSE-CPython) | `src/entities.rs` and `src/entities_table.rs` |
-| [Mermaid](https://github.com/mermaid-js/mermaid) by Knut Sveidqvist and contributors | MIT, [LICENSE-mermaid](LICENSE-mermaid) | Examples in two test fixtures |
+| [Mermaid](https://github.com/mermaid-js/mermaid) by Knut Sveidqvist and contributors | MIT, [LICENSE-mermaid](LICENSE-mermaid) | Examples in test files |
 
 [NOTICE](NOTICE) gives the commits compared, the files concerned and what this
 project added.
