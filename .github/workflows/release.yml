@@ -5,8 +5,10 @@
 #
 # Artefacts per target: diagram-ir-<tag>-<target>.tar.gz + .sha256, containing
 # the binaries (drawio-extract mermaid-extract diagram-self-check), every
-# LICENSE-* file, NOTICE and README.md. The binaries contain third-party code, so
-# packaging fails if a notice is missing (tags before v0.1.2 have none).
+# LICENSE-* file, NOTICE, README.md and the notices release/notices.sh writes for
+# the linked crates, the Rust standard library and musl. The binaries contain
+# third-party code, so packaging fails if a notice is missing (tags before v0.1.2
+# have none).
 #
 # crates.io publication is deliberately NOT done here: it is a manual,
 # credentialled step described in RELEASE.md, run after the tag is cut.
@@ -32,11 +34,14 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   BINS: "drawio-extract mermaid-extract diagram-self-check"
+  CARGO_ABOUT_VERSION: "0.9.3"
 
 jobs:
   build:
     name: build (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -53,7 +58,7 @@ jobs:
       - name: Install toolchain and target
         run: |
           set -euo pipefail
-          rustup toolchain install stable --profile minimal --no-self-update
+          rustup toolchain install stable --profile minimal --component rust-src --no-self-update
           rustup default stable
           rustup target add "${{ matrix.target }}"
           if [[ "${{ matrix.target }}" == *linux-musl ]]; then
@@ -63,11 +68,16 @@ jobs:
       - name: Build
         run: cargo build --release --locked --target "${{ matrix.target }}" -p diagram-ir
 
+      - name: Install cargo-about
+        run: cargo install cargo-about --version "=$CARGO_ABOUT_VERSION" --locked --features cli
+
       - name: Package
         id: pkg
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag || github.ref_name }}"
+          tag="$TAG"
           name="diagram-ir-${tag}-${{ matrix.target }}"
           stage="$(mktemp -d)/$name"
           mkdir -p "$stage"
@@ -77,6 +87,7 @@ jobs:
           done
           cp LICENSE-MIT LICENSE-APACHE LICENSE-diagram-design LICENSE-CPython \
             LICENSE-mermaid NOTICE README.md "$stage/"
+          bash release/notices.sh "${{ matrix.target }}" "$stage"
           mkdir -p dist
           tar -C "$(dirname "$stage")" -czf "dist/$name.tar.gz" "$name"
           ( cd dist && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256" )
@@ -111,9 +122,11 @@ jobs:
 
       - name: Release notes from CHANGELOG.md
         id: notes
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag || github.ref_name }}"
+          tag="$TAG"
           ver="${tag#v}"
           if [ -f CHANGELOG.md ] && grep -q "^## \[$ver\]" CHANGELOG.md; then
             awk -v v="$ver" '$0 ~ "^## \\["v"\\]" {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md > notes.md
@@ -124,9 +137,10 @@ jobs:
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag || github.ref_name }}"
+          tag="$TAG"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/* --clobber
           else

@@ -1,36 +1,40 @@
 # Releasing diagram-ir
 
-Two separate steps: publish the crate to crates.io (manual, credentialled), then
-tag the release so GitHub Actions builds and attaches prebuilt binaries.
+Tag the release so that GitHub Actions builds and attaches prebuilt binaries,
+check the archives, then publish the crate to crates.io (manual,
+credentialled). Publishing comes last because a version on crates.io cannot be
+replaced, only yanked.
 
 ---
 
-## 1. crates.io publish
+## 1. Tagging
 
-diagram-ir is a single crate with no workspace dependencies:
+From a clean checkout of the merged release commit, run the gates and the dry
+run, then tag it:
 
 ```sh
-cargo publish --dry-run
 cargo test --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 cargo clippy --all-targets --locked -- -D warnings
 cargo fmt --all --check
-cargo publish
+cargo publish --dry-run --locked
+
+git tag -a v<version> -m "diagram-ir v<version>"
+git push origin v<version>
 ```
+
+Wait for the workflow in section 3 and check its archives before going on.
 
 ---
 
-## 2. Tagging
+## 2. crates.io publish
 
-All workspace crates share one version. Tag the release commit:
+From the tagged commit:
 
 ```sh
-git push origin v0.1.0
-
-# diagram-ir (separate repo):
-git tag -a v0.1.0 -m "diagram-ir v0.1.0"
-git push origin v0.1.0
+cargo publish --locked
 ```
+
 ---
 
 ## 3. Prebuilt binaries (GitHub Actions)
@@ -55,8 +59,9 @@ triggers the workflow automatically. It can also be re-run manually via
 
 2. **Package** each target's binaries (stripped), `LICENSE-MIT`,
    `LICENSE-APACHE`, the third-party licences (`LICENSE-diagram-design`,
-   `LICENSE-CPython`, `LICENSE-mermaid`), `NOTICE` and `README.md` into a tar.gz
-   archive, with a `.sha256` companion:
+   `LICENSE-CPython`, `LICENSE-mermaid`), `NOTICE`, `README.md` and the output of
+   `release/notices.sh` (licences of the linked crates, the Rust standard library
+   and, on Linux, musl and libunwind) into a tar.gz archive, with a `.sha256` companion:
    - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz`
    - `diagram-ir-<tag>-x86_64-unknown-linux-musl.tar.gz.sha256`
    - (and three more targets)
@@ -96,8 +101,8 @@ actions; the `gh` CLI on the runner creates the release.
 ## Checklist summary
 
 1. All tests pass, clippy clean, docs build without warnings, `cargo deny` clean
-2. `cargo publish --dry-run` 
-3. `cargo publish` 
-4. Tag the release commit and push the tag
-5. GitHub Actions builds four platform archives and attaches them to a Release
-6. Verify the GitHub Release page has all eight artefacts (four `.tar.gz` + four `.sha256`)
+2. `cargo publish --dry-run --locked`
+3. Tag the release commit and push the tag
+4. GitHub Actions builds four platform archives and attaches them to a Release
+5. Verify the GitHub Release page has all eight artefacts (four `.tar.gz` + four `.sha256`), and that each archive holds its licence files
+6. `cargo publish --locked`
